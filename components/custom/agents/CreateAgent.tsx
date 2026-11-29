@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import axios from 'axios'
 import { ArrowUp, BriefcaseBusiness, Loader2, Loader2Icon, Mail, Plus, Search } from 'lucide-react'
 import React, { useState } from 'react'
+import AIAgentQuestions from './AIAgentQuestions'
 
 const quickSuggestions = [
     {
@@ -60,8 +61,17 @@ const templates = [
 
 type AgentConfigResponse = {
   status: "needs_clarification" | "ready",
-  clarificationsQuestions: any,
+  clarificationsQuestions: ClarificationQuestionType[],
   config: any
+}
+
+export type ClarificationQuestionType = {
+  id: string,
+  question: string,
+  type: "single_select" | "multi_select" | "text" | "number" | "date" | "time",
+  options: string[],
+  allowCustom:  boolean,
+  customPlaceholder: string
 }
 
 const CreateAgent = () => {
@@ -120,12 +130,13 @@ const CreateAgent = () => {
       ))}
     </div>
 
-    <div>
-      <Loader2Icon/>
-      <h2>Generating Agent Config...</h2>
-    </div>
+    
 
      {/* templates */}
+     {loading ? <div className='flex gap-2 items-center border p-5 mt-5 rounded-xl shadow'>
+      <Loader2Icon className='animate-spin'/>
+      <h2>Generating Agent Config...</h2>
+    </div> : !configResult &&
      <div className='mt-15'>
       <h2 className='flex justify-between items-center font-semibold text-xl'>
         Get Started <span className='text-sm font-normal'>View All</span></h2>
@@ -140,7 +151,17 @@ const CreateAgent = () => {
             </div>
           ))}
         </div>
-     </div>
+     </div>}
+
+
+    {configResult && 
+    <div className='p-5 border rounded-2xl'>
+      {configResult.status=="needs_clarification" && 
+      <AIAgentQuestions questionList={configResult.clarificationsQuestions}/>}
+      <p>{JSON.stringify(configResult)}</p>
+    </div>
+    }     
+
     </div>
   )
 }

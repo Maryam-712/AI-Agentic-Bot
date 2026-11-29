@@ -45,10 +45,23 @@ Do NOT ask about things that have sensible defaults:
 - Frequency when the user did not ask for repetition (use "once")
 
 Question rules:
-- Short, specific and easy to answer in a few words.
-- Each question should offer 2 to 4 suggested options when possible.
-- Never ask about API keys, technical settings or tool names. Users do not know these.
-- Never ask a question whose answer is already in the request.
+Question types:
+- single_select: the user picks one option.
+- multi_select: the user picks one or more options.
+- text: free-text answer.
+- number: a numeric answer.
+- date: a date answer.
+-time: a time answer.
+
+For single_select and multi_select:
+- Provide 2 to 4 options.
+- Set allowCustom to true if another answer is plausible, otherwise false.
+- Set customPlaceholder to a short hint (for example "Type another channel") when allowCustom is true, otherwise "".
+
+For text, number and date:
+- options = []
+- allowCustom = false
+- customPlaceholder = a short hint for the input (for example "e.g. #job-alerts").
 
 ==================================================
 AVAILABLE TOOLS
@@ -147,12 +160,18 @@ When status is "needs_clarification":
     {
       "id": "q1",
       "question": "Remote only?",
-      "options": ["Remote only", "Remote or hybrid", "On-site is fine"]
+      "type": "single_select",
+      "options": ["Remote only", "Remote or hybrid", "On-site is fine"],
+      "allowCustom": false,
+      "customPlaceholder": ""
     },
     {
       "id": "q2",
-      "question": "Where should I send the results?",
-      "options": ["Slack", "Email", "Notion"]
+      "question": "Which Slack channel should I post to?",
+      "type": "text",
+      "options": [],
+      "allowCustom": false,
+      "customPlaceholder": "e.g. #job-alerts"
     }
   ]
 }

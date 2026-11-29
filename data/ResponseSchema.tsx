@@ -8,29 +8,28 @@ export const AgentConfigRespSchema = {
             enum: ["needs_clarification", "ready"],
         },
 
-        clarificationQuestions: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    id: { type: Type.STRING },
-
-                    question: { type: Type.STRING },
-
-                    type: {
-                        type: Type.STRING,
-                        enum: ["single_select", "multi_select", "text"],
-                    },
-
-                    options: {
-                        type: Type.ARRAY,
-                        items: { type: Type.STRING },
-                    },
-                },
-                required: ["id", "question"],
-                propertyOrdering: ["id", "question", "type", "options"],
+       clarificationQuestions: {
+    type: Type.ARRAY,
+    items: {
+        type: Type.OBJECT,
+        properties: {
+            id: { type: Type.STRING },
+            question: { type: Type.STRING },
+            type: {
+                type: Type.STRING,
+                enum: ["single_select", "multi_select", "text", "number", "date", "time"],
             },
+            options: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+            },
+            allowCustom: { type: Type.BOOLEAN },
+            customPlaceholder: { type: Type.STRING },
         },
+        required: ["id", "question", "type", "options", "allowCustom", "customPlaceholder"],
+        propertyOrdering: ["id", "question", "type", "options", "allowCustom", "customPlaceholder"],
+    },
+},
 
         config: {
             type: Type.OBJECT,

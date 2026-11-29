@@ -18,7 +18,7 @@ export const POST = async(req: NextRequest) => {
         const ai = new GoogleGenAI({apiKey});
 
         const res = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-3.5-flash-lite',
             contents: AgentConfigSystemPrompt.replace("{USER_PROMPT}", prompt),
             config:{
                 thinkingConfig:{thinkingLevel:ThinkingLevel.HIGH},
