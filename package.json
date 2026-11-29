@@ -14,6 +14,7 @@
   "dependencies": {
     "@base-ui/react": "^1.7.0",
     "@clerk/nextjs": "^7.2.3",
+    "@google/genai": "^2.32.0",
     "@neondatabase/serverless": "^1.0.2",
     "@shadcn/react": "^0.3.1",
     "axios": "^1.21.1",
@@ -52,6 +53,7 @@
   "allowScripts": {
     "esbuild@0.18.20": true,
     "esbuild@0.25.12": true,
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "@google/genai@2.32.0": true
   }
 }

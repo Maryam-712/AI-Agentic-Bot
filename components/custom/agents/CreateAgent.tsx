@@ -1,7 +1,8 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { ArrowUp, BriefcaseBusiness, Mail, Plus, Search } from 'lucide-react'
+import axios from 'axios'
+import { ArrowUp, BriefcaseBusiness, Loader2, Loader2Icon, Mail, Plus, Search } from 'lucide-react'
 import React, { useState } from 'react'
 
 const quickSuggestions = [
@@ -57,10 +58,29 @@ const templates = [
   }
 ]
 
+type AgentConfigResponse = {
+  status: "needs_clarification" | "ready",
+  clarificationsQuestions: any,
+  config: any
+}
 
 const CreateAgent = () => {
 
   const [prompt, setPrompt] = useState('');
+  const [configResult, setConfigResult] = useState<AgentConfigResponse | null>(null);
+  const [loading, setLoading] = useState(false)
+
+  const OnSubmit = async() => {
+    setLoading(true)
+    const result = await axios.post('/api/agent/configure', {
+      prompt: prompt
+    })
+
+    console.log(result.data)
+    setConfigResult(result.data)
+
+    setLoading(false)
+  }
 
   return (
     <div className='mt-5 flex gap-2 flex-col'>
@@ -82,8 +102,9 @@ const CreateAgent = () => {
             <Plus/>
           </Button>
           </div>
-          <Button size={'icon'} className={'h-9 w-9 rounded-full bg-purple-600'}>
-            <ArrowUp />
+          <Button size={'icon'} onClick={OnSubmit} disabled={loading}
+          className={'h-9 w-9 rounded-full bg-purple-600'}>
+            {loading ? <Loader2 className='animate-spin'/> : <ArrowUp />}
           </Button>
         </div>
      
@@ -97,6 +118,11 @@ const CreateAgent = () => {
           {suggestion.label}
         </Button>
       ))}
+    </div>
+
+    <div>
+      <Loader2Icon/>
+      <h2>Generating Agent Config...</h2>
     </div>
 
      {/* templates */}
