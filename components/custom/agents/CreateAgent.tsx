@@ -61,7 +61,7 @@ const templates = [
 
 type AgentConfigResponse = {
   status: "needs_clarification" | "ready",
-  clarificationsQuestions: ClarificationQuestionType[],
+  clarificationQuestions: ClarificationQuestionType[],
   config: any
 }
 
@@ -90,6 +90,22 @@ const CreateAgent = () => {
     setConfigResult(result.data)
 
     setLoading(false)
+  }
+
+  const OnComplete = async (res:any) => {
+    console.log("Oncomplete", res)
+    setConfigResult(null)
+    const updatedPrompt = prompt + "/n" + JSON.stringify(res)
+     setLoading(true)
+    const result = await axios.post('/api/agent/configure', {
+      prompt: updatedPrompt
+    })
+
+    console.log(result.data)
+    setConfigResult(result.data)
+
+    setLoading(false)
+
   }
 
   return (
@@ -155,9 +171,10 @@ const CreateAgent = () => {
 
 
     {configResult && 
-    <div className='p-5 border rounded-2xl'>
+    <div className='p-5 rounded-2xl'>
       {configResult.status=="needs_clarification" && 
-      <AIAgentQuestions questionList={configResult.clarificationsQuestions}/>}
+      <AIAgentQuestions questionList={configResult.clarificationQuestions} 
+      onComplete={(res:any)=>OnComplete(res) }/>}
       <p>{JSON.stringify(configResult)}</p>
     </div>
     }     
