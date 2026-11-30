@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import {GoogleGenAI, ThinkingLevel} from  '@google/genai'
 import { AgentConfigSystemPrompt } from "@/data/Prompt";
 import { AgentConfigRespSchema } from "@/data/ResponseSchema";
-import { db, tools } from "@/db";
+import { AgentConfig, db, tools } from "@/db";
+import { currentUser } from "@clerk/nextjs/server";
 
 export const POST = async(req: NextRequest) => {
     const {prompt} = await req.json();
+    const user = await currentUser();
 
     if(!prompt.trim()){
         return NextResponse.json(
@@ -33,6 +35,18 @@ export const POST = async(req: NextRequest) => {
                 responseJsonSchema: AgentConfigRespSchema
             }
         })
+
+        const aiOutput = JSON.parse(res.text??'{}')
+        if(aiOutput.status === "ready"){
+            const agentId = crypto.randomUUID();
+            const dbResult =await db.insert(AgentConfig).values({
+                ...aiOutput.config,
+                agentImage:'https://api.dicebear.com/11.x/gaze/svg?seed='+agentId,
+                agentId: agentId,
+                userEmail: user?.primaryEmailAddress?.emailAddress
+            }).returning();
+            return NextResponse.json(dbResult)
+        }
 
         return NextResponse.json(JSON.parse(res.text??'{}'))
     } catch (error) {
