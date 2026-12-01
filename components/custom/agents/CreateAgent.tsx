@@ -5,6 +5,7 @@ import axios from 'axios'
 import { ArrowUp, BriefcaseBusiness, Loader2, Loader2Icon, Mail, Plus, Search } from 'lucide-react'
 import React, { useState } from 'react'
 import AIAgentQuestions from './AIAgentQuestions'
+import NewAgentCard from './NewAgentCard'
 
 const quickSuggestions = [
     {
@@ -74,12 +75,36 @@ export type ClarificationQuestionType = {
   customPlaceholder: string
 }
 
+export type CreatedAgentType = {
+  id: number,
+  userEmail: string,
+  agentId: string,
+     name: string
+     agentImage:string
+     description:string
+     instructions:string
+     objective:string
+     tools: any
+     skills:string[]
+     schedule:AgentSchedule,
+    outputFormat:string,
+    status:string,
+    createdAt: string,
+}
+
+export type AgentSchedule = {
+  type: "once" | "recurrening" | "manual",
+  frequency?: "hourly" | "daily" | "weekly" | "monthly",
+  time?: string,
+}
+
 const CreateAgent = () => {
 
   const [prompt, setPrompt] = useState('');
   const [configResult, setConfigResult] = useState<AgentConfigResponse | null>(null);
   const [loading, setLoading] = useState(false)
-
+  const [createdAgent, setCreatedAgent] = useState<CreatedAgentType | null>(null)
+  
   const OnSubmit = async() => {
     setLoading(true)
     const result = await axios.post('/api/agent/configure', {
@@ -88,7 +113,9 @@ const CreateAgent = () => {
 
     console.log(result.data)
     setConfigResult(result.data)
-
+    if(result.data.status_=="ready"){
+      setCreatedAgent(result.data.config)
+    }
     setLoading(false)
   }
 
@@ -103,7 +130,7 @@ const CreateAgent = () => {
 
     console.log(result.data)
     setConfigResult(result.data)
-
+    setCreatedAgent(result.data)
     setLoading(false)
 
   }
@@ -175,9 +202,14 @@ const CreateAgent = () => {
       {configResult.status=="needs_clarification" && 
       <AIAgentQuestions questionList={configResult.clarificationQuestions} 
       onComplete={(res:any)=>OnComplete(res) }/>}
-      <p>{JSON.stringify(configResult)}</p>
+      {/* <p>{JSON.stringify(configResult)}</p> */}
+       {createdAgent && <div className=' border rounded-2xl p-5 shadow-lg shadow-purple-100 hover:shadow-purple-200'>
+       <NewAgentCard createdAgent={createdAgent}/>
+    </div>} 
     </div>
-    }     
+    }  
+
+   
 
     </div>
   )
