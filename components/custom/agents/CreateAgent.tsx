@@ -135,6 +135,8 @@ const CreateAgent = () => {
 
   }
 
+  const sendBtnDisabled = prompt.trim() === '' || loading
+
   return (
     <div className='mt-5 flex gap-2 flex-col'>
       {/* headings */}
@@ -155,7 +157,7 @@ const CreateAgent = () => {
             <Plus/>
           </Button>
           </div>
-          <Button size={'icon'} onClick={OnSubmit} disabled={loading}
+          <Button size={'icon'} onClick={OnSubmit} disabled={sendBtnDisabled}
           className={'h-9 w-9 rounded-full bg-purple-600'}>
             {loading ? <Loader2 className='animate-spin'/> : <ArrowUp />}
           </Button>
@@ -204,7 +206,8 @@ const CreateAgent = () => {
       onComplete={(res:any)=>OnComplete(res) }/>}
       {/* <p>{JSON.stringify(configResult)}</p> */}
        {createdAgent && <div className=' border rounded-2xl p-5 shadow-lg shadow-purple-100 hover:shadow-purple-200'>
-       <NewAgentCard createdAgent={createdAgent}/>
+       <NewAgentCard createdAgent={createdAgent} 
+       setUpdatedAgent={(value: CreatedAgentType)=>setCreatedAgent(value)}/>
     </div>} 
     </div>
     }  

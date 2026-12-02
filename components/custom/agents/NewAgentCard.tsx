@@ -14,10 +14,11 @@ import {
 import AgentEditSheet from './AgentEditSheet'
 
 type Props = {
-  createdAgent: CreatedAgentType | null
+  createdAgent: CreatedAgentType | null,
+  setUpdatedAgent: any
 }
 
-const NewAgentCard = ({ createdAgent }: Props) => {
+const NewAgentCard = ({ createdAgent,setUpdatedAgent }: Props) => {
   return (
     <div className='flex gap-3 items-start'>
       <img src={createdAgent?.agentImage} alt={createdAgent?.name}
@@ -39,7 +40,7 @@ const NewAgentCard = ({ createdAgent }: Props) => {
       </div>
 
       <div className='flex items-center text-muted-foreground cursor-pointer '>
-        <AgentEditSheet agentConfig={createdAgent}>
+        <AgentEditSheet agentConfig={createdAgent} setUpdatedAgent={setUpdatedAgent} >
           <Button variant='ghost' size='icon'>
           <Pencil/>
         </Button>

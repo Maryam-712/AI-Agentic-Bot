@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import {Nunito, Geist } from 'next/font/google'
 import Provider from './provider';
 import { cn } from "@/lib/utils";
+import { Toaster } from '@/components/ui/toast';
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -30,6 +31,7 @@ export default function RootLayout({
           <Provider>
             {children}
           </Provider>   
+           <Toaster />
         </body>
       </html>
     </ClerkProvider>
